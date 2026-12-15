@@ -109,12 +109,18 @@ if st.session_state.stage > 2:
     if duplicates:
         placeholder.empty()
         st.write("This will check for duplicate rows including timestamp and identifier colums. Duplicates therefore almost always indicate a problem.")
+        duplicid=df[df.duplicated(subset=identifycol)]
         duplicates=df[df.duplicated()]
         if len(duplicates):
             st.write("Duplicate rows found in dataset!")
             st.write("Duplicates found:", duplicates)
         else:
             st.write("No duplicate rows in dataset!")
+        if len(duplicid):
+            st.write("Duplicate identifiers found in dataset!")
+            st.write("Duplicate identifiers found:", duplicid)
+        else:
+            st.write("No duplicate identifiers in dataset!")
             
     if duplicateval:
         placeholder.empty()
